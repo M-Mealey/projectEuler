@@ -19,17 +19,19 @@ def solve():
     """ solve problem 119 """
     max_search = 500_000_000_000_000
     found = set()
+    found_dict = {}
     for i in range(2, int(math.sqrt(max_search))):
         c = i * i
         while c < max_search:
             digit_sum = sum(int(digit) for digit in str(c))
             if digit_sum == i:
                 found.add(c)
+                found_dict[c] = i
             c *= i
+        if len(found) >= 30:
+            break
     fls = list(found)
     fls.sort()
-    #print(fls[29])
-    #print(len(found))
     return fls[29]
 
 if __name__ == "__main__":

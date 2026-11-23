@@ -40,7 +40,7 @@ def find_ps_set_sizes(n, ps_sizes, ps_set, the_sum=0, the_prod=1):
     if the_sum == n and the_prod == n:
         ps_sizes.add(len(ps_set))
         return
-    if the_prod == n and n > the_sum:  # product is correct, sum < n, so add a bunch of 1s
+    if the_sum < n == the_prod:  # product is correct, sum < n, so add a bunch of 1s
         ps_sizes.add(len(ps_set) + n-the_sum)
         return
     divisors = sorted(find_divisors(n//the_prod)[1:], reverse=True)
