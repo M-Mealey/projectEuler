@@ -13,7 +13,18 @@ For 3 <= a <= 1000, find SUM(r[max]).
 
 def find_rmax(a):
     """ calculates and returns rmax for given a """
-    return -1
+    # all terms except last in binomial expansion are divisible by n,
+    # so only last term matters
+    # for even n, last term is 2, so we can skip those
+    # for odd n, last term is 2*n*a
+    # @TODO: show the work?
+    r_max = 1
+    for n in range(3, 10000, 2):
+        r = 2*n*a % a**2
+        r_max = max(r, r_max)
+        if r_max == a**2 - 1:
+            break
+    return r_max
 
 def solve():
     """ solve problem 120 """
