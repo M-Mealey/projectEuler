@@ -25,22 +25,20 @@ import math
 
 def solve():
     """ solve problem 121 """
-    # 1 = blue, 0 = red, find every possible result of 4 draws
-    rounds = 4
+    # 1 = blue, 0 = red, find every possible result of draws
+    rounds = 15
     p = 0
     draws = list(itertools.product((1,0), repeat = rounds))
     blues_needed = int(rounds//2) + 1
     good_draws = [d for d in draws if sum(d) >= blues_needed]
     blue_probs = [1/n for n in range(2,rounds+2)]
     for g in good_draws:
-        print(f"g={g}")
         draw_probs = ([a*b for a, b in zip(g, blue_probs) if a==1] +
                       [(1 - a) * (1 - b) for a, b in zip(g, blue_probs) if a==0])
         p += math.prod(draw_probs)
 
-    return p
+    # if p is prob of winning, then max safe prize fund is floor of 1/p
+    return math.floor(1/p)
 
 if __name__ == "__main__":
     print(solve())
-    print(11 / 120)
-
