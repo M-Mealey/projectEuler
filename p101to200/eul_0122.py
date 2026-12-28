@@ -41,8 +41,8 @@ def solve():
 
     for x in range(5, 201):
         if x==78:
-            chain_len[77] = {1,2,4,5,9,17,34,43,77} # this one is weird, something about the path
-                                                    # it requires is incompatible with the min path for 43
+            chain_len[77] = {1,2,4,5,9,17,34,43,77} # this one's weird, something about the path it
+                                                 # requires is incompatible with the min path for 43
         for s in range(1, 1+x//2):
             this_set = chain_len[s] | chain_len[x-s] | {x}
             if len(chain_len[x]) == 0:
@@ -56,4 +56,3 @@ def solve():
 
 if __name__ == "__main__":
     print(solve())
-
