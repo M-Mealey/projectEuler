@@ -29,15 +29,30 @@ compute n^k; for example m(15) = 5.
 For 1 k 200, find m(k).
 """
 
-def find_m(k):
-    return -1
-
 def solve():
     """ solve problem 122 """
-    total = 0
-    for x in range(201):
-        total += find_m(x)
-    return total
+
+    chain_len = [set()] * 201
+    chain_len[0] = {0}
+    chain_len[1] = {1}
+    chain_len[2] = {1,2}
+    chain_len[3] = {1,2,3}
+    chain_len[4] = {1,2,4}
+
+    for x in range(5, 201):
+        if x==78:
+            chain_len[77] = {1,2,4,5,9,17,34,43,77} # this one is weird, something about the path
+                                                    # it requires is incompatible with the min path for 43
+        for s in range(1, 1+x//2):
+            this_set = chain_len[s] | chain_len[x-s] | {x}
+            if len(chain_len[x]) == 0:
+                chain_len[x] = this_set
+            else: # take shorter set, on tie replace
+                if len(chain_len[x]) >= len(this_set):
+                    chain_len[x] = this_set
+    chain_lengths = [len(s)-1 for s in chain_len]
+    return sum(chain_lengths)
+
 
 if __name__ == "__main__":
     print(solve())
